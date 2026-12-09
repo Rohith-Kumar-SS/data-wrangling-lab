@@ -1,0 +1,2 @@
+# keep the data files byte-for-byte as exported (no line-ending conversion)
+data-text.* -text
