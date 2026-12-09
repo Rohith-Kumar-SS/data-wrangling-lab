@@ -1,0 +1,29 @@
+# The eleven libraries the brief requires
+pymupdf==2.2
+pypdf==6.16.2
+pdfplumber==0.11.10
+reportlab==5.0.0
+fpdf2==2.9.0
+pandas==3.0.5
+openpyxl==3.1.5
+pytesseract==0.3.13
+opencv-python==5.0.0.93
+pdf2docx==0.5.13
+pillow==12.3.0
+
+# Extras PDF Press also uses
+pymupdf4llm==2.2          # PDF -> Markdown
+python-docx==1.2.0        # checks the DOCX that pdf2docx writes
+transformers==5.15.0      # TrOCR handwriting model
+tokenizers==0.22.2
+huggingface_hub==1.27.0
+torch                     # install the CUDA build from pytorch.org for GPU speed
+
+# Web server and tests
+fastapi==0.141.1
+uvicorn==0.52.1
+python-multipart==0.0.32
+pytest==9.2.0
+
+# Not on pip: Tesseract OCR engine
+#   winget install --id UB-Mannheim.TesseractOCR

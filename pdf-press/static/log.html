@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log · PDF Press</title>
+<meta name="description" content="Every PDF Press job, the library behind each step, and how the 20 tasks are covered.">
+<link rel="icon" href="/static/img/kernels-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Schibsted+Grotesk:wght@400..800&family=Spline+Sans+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="page-log">
+<a class="skip" href="#tasks">Skip to the tasks</a>
+<header class="top" id="top"></header>
+<main>
+  <section class="log-hero">
+    <h1 class="plates" data-text="Press log"><span class="y" aria-hidden="true">Press log</span><span class="k">Press log</span></h1>
+    <div class="log-actions">
+      <button class="btn primary" id="selftestBtn" type="button"></button>
+      <button class="btn" id="clearLog" type="button" title="Clear the log"></button>
+    </div>
+    <div class="selftest" id="selftest" hidden><div class="bar"><i></i></div><span></span></div>
+  </section>
+
+  <div class="log-wrap">
+    <div class="ticket reveal" id="ticket" aria-label="Totals"></div>
+
+    <section id="tasks" class="reveal">
+      <div class="section-head"><h2>20 tasks</h2><span class="pill" id="tasksPill"></span></div>
+      <ol class="task-grid" id="taskList"></ol>
+    </section>
+
+    <section id="libs" class="reveal">
+      <div class="section-head"><h2>Libraries</h2><span class="pill" id="libsPill"></span>
+        <div class="matrix-legend"><span><i class="dot"></i>built in</span><span><i class="dot ran"></i>ran</span></div></div>
+      <div class="matrix-wrap"><table class="matrix" id="matrix"></table></div>
+      <div class="lib-cards" id="libCards"></div>
+    </section>
+
+    <section id="jobs" class="reveal">
+      <div class="section-head"><h2>Jobs</h2><span class="pill" id="jobsPill"></span></div>
+      <div class="log-filters">
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg><input id="fq" type="search" placeholder="Search jobs" aria-label="Search jobs"></label>
+        <select id="flib" aria-label="Filter by library"><option value="">All libraries</option></select>
+        <div class="seg" role="radiogroup" aria-label="Filter by result">
+          <label><input type="radio" name="fstatus" value="" checked><span>All</span></label>
+          <label><input type="radio" name="fstatus" value="ok"><span>Passed</span></label>
+          <label><input type="radio" name="fstatus" value="fail"><span>Failed</span></label>
+        </div>
+      </div>
+      <ol class="entries" id="entries"></ol>
+    </section>
+  </div>
+</main>
+<footer class="foot" id="foot"></footer>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/log.js"></script>
+</body>
+</html>

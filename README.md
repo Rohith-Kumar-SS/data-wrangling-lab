@@ -16,6 +16,7 @@ page with a Python backend that parses, checks, tidies and explores the data liv
 | `import_with_pandas.py` | Loads all three files into pandas DataFrames |
 | `webapp/` | Wrangle Lab: FastAPI backend (`server.py`, `wrangle.py`) and the page (`static/`) |
 | `DataWranglingLab.bat` | Starts the web app on Windows |
+| `pdf-press/` | PDF Press: a local PDF workbench covering the 20 PDF-library tasks (PyMuPDF, pypdf, pdfplumber, OCR and more). See [pdf-press/README.md](pdf-press/README.md) |
 
 ## Run the web app
 

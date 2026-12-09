@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Press</title>
+<meta name="description" content="Upload any PDF and extract, edit, convert, secure or OCR it — every step traced to the Python library that did it.">
+<link rel="icon" href="/static/img/kernels-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Schibsted+Grotesk:wght@400..800&family=Spline+Sans+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body class="page-bench">
+<a class="skip" href="#bench">Skip to the tools</a>
+<header class="top" id="top"></header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <h1 class="plates" data-text="Put any PDF through the press."><span class="y" aria-hidden="true">Put any PDF through the press.</span><span class="k">Put any PDF through the press.</span></h1>
+      <ul class="hero-facts" id="heroFacts"></ul>
+    </div>
+    <div class="feeder">
+      <label class="sheet" id="drop" for="fileInput" tabindex="0">
+        <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+        <span class="bleed"></span>
+        <svg class="sheet-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 6h20l14 14v36a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#fff" stroke="currentColor" stroke-width="2.5"/><path d="M38 6v14h14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M32 46V28m-8 8 8-8 8 8" fill="none" stroke="var(--magenta)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <strong class="sheet-title">Drop a PDF</strong>
+        <span class="sheet-sub">or <u>browse</u> · PDF, PNG, JPG</span>
+        <input id="fileInput" type="file" multiple accept=".pdf,application/pdf,image/png,image/jpeg,image/webp,image/tiff,image/bmp" hidden>
+      </label>
+      <div class="samples">
+        <span class="samples-label">Try</span>
+        <div class="sample-chips" id="sampleChips"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bench" id="bench" aria-label="Workbench">
+    <aside class="shelf" aria-label="Your files">
+      <div class="shelf-head">
+        <h2>Shelf <span class="count" id="shelfCount" hidden></span></h2>
+        <button class="icon-btn ghost" id="clearShelf" type="button" title="Clear the shelf" aria-label="Clear the shelf" hidden></button>
+      </div>
+      <div class="shelf-empty" id="shelfEmpty"></div>
+      <ol class="shelf-list" id="shelfList"></ol>
+    </aside>
+
+    <div class="desk" id="desk">
+      <div class="grid-view" id="gridView">
+        <div class="desk-bar">
+          <div class="plate-tabs" role="tablist" id="plateTabs"></div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/></svg>
+            <input id="toolSearch" type="search" placeholder="Filter tools" aria-label="Filter tools">
+          </label>
+        </div>
+        <div class="tool-grid" id="toolGrid"></div>
+      </div>
+      <div class="tool-view" id="toolView" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="foot"></footer>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/static/js/common.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

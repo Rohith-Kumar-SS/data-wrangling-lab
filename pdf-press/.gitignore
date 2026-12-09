@@ -1,0 +1,4 @@
+# local-only: virtual env, downloaded TrOCR model, uploads/outputs/log
+.venv/
+models/
+workspace/
