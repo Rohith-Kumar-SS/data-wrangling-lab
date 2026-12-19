@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sift fixture page</title>
+<meta name="description" content="A small page used to test every Sift extractor end to end, with enough words.">
+<meta property="og:title" content="Fixture"><meta property="og:image" content="/img/og.png">
+<link rel="canonical" href="/fixture"><link rel="icon" href="/favicon.png">
+<style>:root{--brand:#0e2344;--accent:rgb(11,151,164)} body{color:var(--brand);font-family:"Onest",sans-serif;background:#f5f7fa}
+@media (min-width:768px){h1{font-size:2rem;color:hsl(40,86%,52%)}} .card{box-shadow:0 2px 4px rgba(0,0,0,.2);border-radius:12px;background-image:url(/img/bg.jpg)}
+@font-face{font-family:"Fx";src:url(/f.woff2) format("woff2");font-weight:400}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Kernels","url":"https://example.org"}</script>
+</head><body>
+<header><nav><a href="/">Home</a> <a href="https://github.com/kernels" rel="nofollow">GitHub</a></nav></header>
+<main><h1>Fixture heading</h1><p>Sift pulls a page apart into every piece it is made of. This paragraph has enough words to count.</p>
+<h3>Skipped level</h3><p>Contact us at hello@example.org or call +91 98765 43210 today.</p>
+<img src="/img/a.png" alt="A picture" width="10" height="10"><img src="/img/b.jpg">
+<table><thead><tr><th>Name</th><th>Score</th></tr></thead><tr><td>Alpha</td><td>1</td></tr><tr><td>Beta</td><td>2</td></tr></table>
+<ul><li>One</li><li>Two</li></ul><blockquote>Quoted words.</blockquote><pre><code class="language-py">print("hi")</code></pre>
+<form action="/login" method="post"><label for="u">User</label><input id="u" name="user"><input type="password" name="pw"><button>Sign in</button></form>
+<div id="dup"></div><div id="dup"><span style="color:#ff0000">red</span></div><!-- a comment -->
+<p>Unclosed paragraph<div>broken</p></main><footer><a href="mailto:team@example.org">Mail</a></footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script></body></html>

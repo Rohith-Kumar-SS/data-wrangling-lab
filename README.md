@@ -17,6 +17,7 @@ page with a Python backend that parses, checks, tidies and explores the data liv
 | `webapp/` | Wrangle Lab: FastAPI backend (`server.py`, `wrangle.py`) and the page (`static/`) |
 | `DataWranglingLab.bat` | Starts the web app on Windows |
 | `pdf-press/` | PDF Press: a local PDF workbench covering the 20 PDF-library tasks (PyMuPDF, pypdf, pdfplumber, OCR and more). See [pdf-press/README.md](pdf-press/README.md) |
+| `sift/` | Sift: a local web scraper. Give it any address and it extracts text, links, images, colours, fonts, CSS, the DOM tree, five-parser comparison, structured data and more, or crawls a whole site (BeautifulSoup, lxml, selectolax, trafilatura, Playwright). See [sift/README.md](sift/README.md) |
 
 ## Run the web app
 

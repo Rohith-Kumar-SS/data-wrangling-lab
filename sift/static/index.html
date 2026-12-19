@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sift · web scraper</title>
+<meta name="description" content="Scrape any web page into every piece it is made of.">
+<meta name="theme-color" content="#f5f7fa">
+<link rel="icon" href="/static/img/kernels-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,300..700&family=Onest:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#/" aria-label="Sift home">
+    <img src="/static/img/kernels-mark.png" alt="" width="30" height="30">
+    <span class="word">sift</span>
+  </a>
+  <form class="topsearch" id="topForm" autocomplete="off" hidden>
+    <span class="dot" aria-hidden="true"></span>
+    <input id="topUrl" type="text" spellcheck="false" aria-label="Web address" placeholder="Paste a web address">
+    <button type="submit" class="btn small">Sift</button>
+  </form>
+  <nav class="topnav">
+    <button class="ghost" id="historyBtn" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3 4v4h4"/></svg>
+      <span>History</span>
+    </button>
+    <a class="by" href="#/" title="Powered by Kernels"><span>by</span><img src="/static/img/kernels.png" alt="Kernels" height="26"></a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HOME -->
+  <section class="view home" id="viewHome" data-view="home">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1 class="display"><span class="ln">Sift any</span> <span class="ln">web page<span class="gold">.</span></span></h1>
+        <form class="bigsearch" id="heroForm" autocomplete="off">
+          <div class="field">
+            <span class="proto" aria-hidden="true">https://</span>
+            <input id="heroUrl" type="text" spellcheck="false" aria-label="Web address" placeholder="example.com" autofocus>
+            <button type="submit" class="btn" id="heroGo"><span>Sift</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="opts">
+            <div class="seg" role="radiogroup" aria-label="Mode">
+              <button type="button" role="radio" aria-checked="true" data-mode="page" class="on">Page</button>
+              <button type="button" role="radio" aria-checked="false" data-mode="crawl">Whole site</button>
+              <i class="seg-ink" aria-hidden="true"></i>
+            </div>
+            <label class="switch" title="Load the page in a headless Chrome first, for JavaScript-built sites. Adds screenshot, visible colours, network requests.">
+              <input type="checkbox" id="optRender"><span class="track"><span class="knob"></span></span><span>Render JavaScript</span>
+            </label>
+            <div class="crawlopts" id="crawlOpts" hidden>
+              <label>Pages <input type="number" id="optLimit" min="1" max="300" value="25"></label>
+              <label>Depth <input type="number" id="optDepth" min="0" max="8" value="3"></label>
+              <label class="switch mini"><input type="checkbox" id="optRobots" checked><span class="track"><span class="knob"></span></span><span>robots.txt</span></label>
+            </div>
+          </div>
+          <p class="err" id="heroErr" role="alert" hidden></p>
+        </form>
+        <div class="tryrow" id="tryRow">
+          <span>Try</span>
+          <button type="button" data-try="en.wikipedia.org/wiki/Web_scraping">wikipedia.org</button>
+          <button type="button" data-try="react.dev" data-render="1">react.dev</button>
+          <button type="button" data-try="www.amrita.edu">amrita.edu</button>
+          <button type="button" data-try="github.com">github.com</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="strata" id="strata"></div>
+      </div>
+    </div>
+    <div class="recent" id="recent" hidden>
+      <h2 class="eyebrow">Recent</h2>
+      <div class="recent-row" id="recentRow"></div>
+    </div>
+  </section>
+
+  <!-- SCANNING -->
+  <section class="view scanning" id="viewScan" data-view="scan" hidden>
+    <div class="scan-head">
+      <p class="eyebrow" id="scanMode">Sifting</p>
+      <h2 class="scan-url" id="scanUrl"></h2>
+    </div>
+    <div class="scan-body">
+      <ol class="stages" id="stages"></ol>
+      <div class="scan-art"><div class="strata live" id="strataLive"></div></div>
+      <pre class="stream" id="stream" aria-hidden="true"></pre>
+    </div>
+    <p class="err" id="scanErr" role="alert" hidden></p>
+    <div class="scan-actions" id="scanActions" hidden><button class="btn" type="button" id="scanBack">Try another address</button></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="view results" id="viewResult" data-view="result" hidden>
+    <aside class="side" id="side" aria-label="Sections"></aside>
+    <div class="pane">
+      <div class="pane-head" id="paneHead"></div>
+      <div class="pane-body" id="pane" tabindex="-1"></div>
+    </div>
+  </section>
+
+  <!-- CRAWL -->
+  <section class="view crawl" id="viewCrawl" data-view="crawl" hidden></section>
+</main>
+
+<footer class="foot">
+  <a href="#/" class="powered"><img src="/static/img/kernels-mark.png" alt="" width="18" height="18"><span>Powered by <b>Kernels</b></span></a>
+  <span class="libs">BeautifulSoup · lxml · html5lib · selectolax · parsel · trafilatura · extruct · tinycss2 · Playwright · curl_cffi</span>
+</footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="History" hidden>
+  <div class="drawer-bg" data-close></div>
+  <div class="drawer-card">
+    <div class="drawer-head"><h2>History</h2><button class="ghost icon" data-close aria-label="Close">✕</button></div>
+    <div class="drawer-list" id="historyList"></div>
+  </div>
+</div>
+<div class="lightbox" id="lightbox" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/static/vendor/d3.min.js"></script>
+<script src="/static/js/ui.js"></script>
+<script src="/static/js/strata.js"></script>
+<script src="/static/js/sections.js"></script>
+<script src="/static/js/sections2.js"></script>
+<script src="/static/js/tree.js"></script>
+<script src="/static/js/crawl.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
